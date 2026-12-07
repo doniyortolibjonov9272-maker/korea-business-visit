@@ -5,6 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Korea Business Visit 2026</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
 * { box-sizing: border-box; }
 body {
@@ -109,6 +111,31 @@ footer {
   td { padding: 14px 10px; }
   .gallery { gap: 8px; }
 }
+
+.trip-map { height: clamp(300px, 55vw, 490px); border-radius: 10px; background: #e6eef8; }
+.trip-pin {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  border: 2px solid white;
+  border-radius: 50px;
+  color: white;
+  font: bold 13px Arial, sans-serif;
+  box-shadow: 0 1px 5px #10244080;
+}
+.map-days { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 14px 0; }
+.map-days a { border-bottom: 3px solid var(--day-color); padding: 4px 0; }
+.map-stops { padding-left: 26px; line-height: 1.7; }
+.hotel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: 14px; }
+.hotel-summary { border: 1px solid #dce4ee; border-radius: 10px; padding: 16px; }
+.hotel-summary h3 { margin: 0; }
+.trip-photo { margin: 16px 0; }
+.trip-photo img { display: block; width: 100%; max-height: 440px; object-fit: contain; border-radius: 10px; background: #edf2f7; }
+.trip-photo figcaption { font-size: .875rem; line-height: 1.5; padding-top: 8px; }
+.hotel-summary .trip-photo img { max-height: 190px; }
+.visit-details { border-left: 3px solid #b5c4d6; padding-left: 12px; }
+.hotel-address { font-style: normal; line-height: 1.5; }
+.hotel-address + p { margin: 8px 0 14px; }
 </style>
 </head>
 <body>
@@ -126,6 +153,8 @@ footer {
   Korea Business Visit 2026
 </footer>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 
 // SAFAR MA'LUMOTLARI
@@ -283,9 +312,329 @@ const days = [
 }
 ];
 
+// XARITA MA'LUMOTLARI
+// Tartib: nomi, taxminiy kenglik, taxminiy uzunlik.
+// Aniq manzil tasdiqlangach, tegishli nuqtaning koordinatalarini yangilang.
+const locations = {
+  incheon: ["Incheon", 37.456, 126.705],
+  seoul: ["Seoul", 37.566, 126.978],
+  uiwang: ["Uiwang", 37.345, 126.968],
+  gangneung: ["Gangneung", 37.752, 128.876],
+  sacheon: ["Sacheon-myeon (Gangneung)", 37.825, 128.848],
+  yangyang: ["Yangyang", 38.075, 128.619],
+  daegu: ["Daegu", 35.871, 128.601],
+  gumi: ["Gumi", 36.119, 128.344],
+  suwon: ["Suwon", 37.263, 127.029],
+  airport: ["Incheon International Airport hududi", 37.46, 126.44]
+};
+
+const routes = [
+  { color: "#1859ac", stops: ["incheon", "seoul", "uiwang", "gangneung"] },
+  { color: "#08774e", stops: ["gangneung", "sacheon", "yangyang", "gangneung"] },
+  { color: "#ad4f0d", stops: ["gangneung", "daegu", "gumi"] },
+  { color: "#752fa2", stops: ["gumi", "suwon", "seoul"] },
+  { color: "#00657a", stops: [null, "seoul"] },
+  { color: "#b52848", stops: ["seoul", "airport"] }
+];
+
+// Mehmonxona nomlari va tavsiflari days bo'limidan olinadi.
+const hotelStays = [
+  { day: 0, city: "Gangneung", dates: "8–10-dekabr" },
+  { day: 2, city: "Gumi", dates: "10–11-dekabr" },
+  { day: 3, city: "Seoul", dates: "11–13-dekabr" }
+];
+
+let activeMap;
+
+function mapPanel(label) {
+  return `<p>Belgilar shahar yoki hududning taxminiy nuqtalarini ko‘rsatadi.
+    Rangli to‘g‘ri chiziqlar rejalashtirilgan tashrif tartibini ko‘rsatadi. Manzil va terminal tafsilotlari kunlik dasturda berilgan.</p>
+    <div id="trip-map" class="trip-map" role="region" aria-label="${label}"></div>
+    <p id="map-status" role="status" hidden></p>`;
+}
+
+function drawMap(dayIndex) {
+  const status = document.getElementById("map-status");
+  if (!window.L) {
+    status.hidden = false;
+    status.textContent = "Xarita yuklanmadi. Internet ulanishini tekshirib, sahifani yangilang.";
+    document.getElementById("trip-map").hidden = true;
+    return;
+  }
+
+  const overview = dayIndex === undefined;
+  const visibleRoutes = overview ? routes : [routes[dayIndex]];
+  const pins = new Map();
+  activeMap = L.map("trip-map", { scrollWheelZoom: false });
+  const tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  }).addTo(activeMap);
+  tiles.on("tileerror", () => {
+    status.hidden = false;
+    status.textContent = "Xarita fonining ayrim qismlari yuklanmadi.";
+  });
+  tiles.on("loading", () => { status.hidden = true; });
+
+  for (const route of visibleRoutes) {
+    let previous;
+    route.stops.forEach((key, index) => {
+      if (key === null) {
+        previous = undefined;
+        return;
+      }
+      const coords = locations[key].slice(1);
+      if (previous) {
+        L.polyline([previous, coords], { color: route.color, weight: 4, opacity: 0.85 }).addTo(activeMap);
+      }
+      previous = coords;
+      if (!pins.has(key)) pins.set(key, []);
+      pins.get(key).push(index + 1);
+    });
+  }
+
+  const bounds = L.latLngBounds([]);
+  let nextNumber = 1;
+  for (const [key, numbers] of pins) {
+    const [name, lat, lng] = locations[key];
+    const label = overview ? String(nextNumber++) : numbers.join(" / ");
+    const color = overview ? "#183b63" : routes[dayIndex].color;
+    const width = Math.max(30, label.length * 7 + 10);
+    const popup = document.createElement("span");
+    popup.textContent = `${label}. ${name} · taxminiy nuqta`;
+    L.marker([lat, lng], {
+      title: `${label}. ${name}`,
+      icon: L.divIcon({
+        className: "trip-pin",
+        html: `<span style="background:${color};border-radius:inherit;width:100%;text-align:center;line-height:26px">${label}</span>`,
+        iconSize: [width, 30],
+        iconAnchor: [width / 2, 15]
+      })
+    }).addTo(activeMap).bindPopup(popup);
+    bounds.extend([lat, lng]);
+  }
+  if (bounds.isValid()) activeMap.fitBounds(bounds, { padding: [26, 26], maxZoom: overview ? 9 : 11 });
+  else activeMap.setView([36.5, 127.8], 7);
+}
+
+const photoCredits = {
+  "incheon": {
+    "title": "File:Chinatown, incheon 20230430 002.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Chinatown%2C_incheon_20230430_002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Chinatown,_incheon_20230430_002.jpg",
+    "artist": "Mobius6",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "Incheon Chinatown"
+  },
+  "seoul": {
+    "title": "File:Front view of the Imperial Throne Hall Geunjeongjeon at Gyeongbokgung Palace with blue sky in Seoul.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Front_view_of_the_Imperial_Throne_Hall_Geunjeongjeon_at_Gyeongbokgung_Palace_with_blue_sky_in_Seoul.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Front_view_of_the_Imperial_Throne_Hall_Geunjeongjeon_at_Gyeongbokgung_Palace_with_blue_sky_in_Seoul.jpg",
+    "artist": "Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "Seoul · Gyeongbokgung saroyi"
+  },
+  "uiwang": {
+    "title": "File:Wangsong Lake (2015-02-01).JPG",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Wangsong_Lake_%282015-02-01%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Wangsong_Lake_(2015-02-01).JPG",
+    "artist": "Banwol",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "Uiwang · Wangsong ko‘li"
+  },
+  "gangneung": {
+    "title": "File:Gyeongpo Beach 1.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Gyeongpo_Beach_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Gyeongpo_Beach_1.jpg",
+    "artist": "Christophe95",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "caption": "Gangneung · Gyeongpo sohili"
+  },
+  "yangyang": {
+    "title": "File:Uisangdae at Naksansa.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Uisangdae_at_Naksansa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Uisangdae_at_Naksansa.jpg",
+    "artist": "Bernard Gagnon",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "caption": "Yangyang · Naksansa ibodatxonasi hududi"
+  },
+  "gumi": {
+    "title": "File:Korea-Gumi-Geumosan National Park-01.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Korea-Gumi-Geumosan_National_Park-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Korea-Gumi-Geumosan_National_Park-01.jpg",
+    "artist": "cs97009 (User:Jacob.jose)",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "caption": "Gumi · Geumosan bog‘i"
+  },
+  "suwon": {
+    "title": "File:수원 화성 장안문 배면 (Suwon Janganmun).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/%EC%88%98%EC%9B%90_%ED%99%94%EC%84%B1_%EC%9E%A5%EC%95%88%EB%AC%B8_%EB%B0%B0%EB%A9%B4_%28Suwon_Janganmun%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:%EC%88%98%EC%9B%90_%ED%99%94%EC%84%B1_%EC%9E%A5%EC%95%88%EB%AC%B8_%EB%B0%B0%EB%A9%B4_(Suwon_Janganmun).jpg",
+    "artist": "National Museum of Korea",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "caption": "Suwon · Hwaseong qal’asining Janganmun darvozasi"
+  },
+  "airport": {
+    "page": "https://commons.wikimedia.org/wiki/File:인천공항T1_전경_2024.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "artist": "Narubaru7",
+    "license": "CC BY 4.0",
+    "caption": "Incheon xalqaro aeroporti · 1-terminal"
+  },
+  "hotel1": {
+    "page": "https://www.udy.co.kr/places/9d284344-c983-4874-9e5c-1ca5b253b3b2",
+    "licenseUrl": "https://www.kogl.or.kr/info/licenseType3.do",
+    "artist": "Korea Tourism Organization · TourAPI",
+    "license": "KOGL 3",
+    "caption": "Gyeongpo Beach Hotel"
+  },
+  "magok": {
+    "title": "서울식물원_야외.jpg",
+    "artist": "Tjwlgns",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:%EC%84%9C%EC%9A%B8%EC%8B%9D%EB%AC%BC%EC%9B%90_%EC%95%BC%EC%99%B8.jpg",
+    "caption": "Seoul · Magok botanika bog‘i"
+  },
+  "daegu": {
+    "title": "Daegu_skyline_as_seen_from_KNU's_Technopark.jpg",
+    "artist": "Mobius One",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Daegu_skyline_as_seen_from_KNU's_Technopark.jpg",
+    "caption": "Daegu shahri panoramasi"
+  }
+};
+const hotelDetails = {
+  "Gyeongpo Beach Hotel": {
+    "address": "17, Haean-ro 406beon-gil, Gangneung-si, Gangwon-do",
+    "korean": "강원특별자치도 강릉시 해안로406번길 17",
+    "summary": "Mehmonxona Gyeongpo sohili bilan Gyeongpo ko‘li oralig‘ida joylashgan.",
+    "photo": "hotel1",
+    "source": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=98592"
+  },
+  "Hotel Geumosan": {
+    "address": "400, Geumosan-ro, Gumi-si, Gyeongsangbuk-do",
+    "korean": "경상북도 구미시 금오산로 400",
+    "summary": "Geumosan tog‘i yaqinidagi mehmonxona. Gumi shahri ma’lumotnomasida restoran va qahvaxona ko‘rsatilgan.",
+    "photo": "gumi",
+    "source": "https://www.gumi.go.kr/en/contents.do?mid=0505000000"
+  },
+  "M-Felice Hotel": {
+    "address": "15, Magokdong-ro 4-gil, Gangseo-gu, Seoul",
+    "korean": "서울특별시 강서구 마곡동로4길 15",
+    "summary": "Seoulning Gangseo tumanidagi Magok hududida, Balsan metro bekati yaqinida joylashgan.",
+    "photo": "magok",
+    "source": "https://miraclemedi.gangseo.seoul.kr/eng/index.php?act=infoView&loc=tour01_03&mod=tour&tiCode=20"
+  }
+};
+const visitDetails = {
+  "Incheon (인천)": {
+    "photo": "incheon",
+    "text": "Eski port hududi va Chinatown shaharning port davri tarixini aks ettiradi.",
+    "source": "https://english.visitkorea.or.kr/public/contents/travel/mustvisit100/25-26_100must-visit_guide1_enu.pdf"
+  },
+  "Seoul — AHA": {
+    "photo": "seoul",
+    "text": "AHA taqdimotining aniq manzili tasdiqlanishi kutilmoqda."
+  },
+  "Uiwang — Pitch Park": {
+    "photo": "uiwang",
+    "text": "Uiwangdagi PeachPark (피치파크) rasmiy aloqa manzili: 53 Seonggogae-ro, Ace Cheonggye Tower, A bino, 601-xona (경기도 의왕시 성고개로 53 에이스청계타워 A동 601호). Mashg‘ulot joyi safar tashkilotchisi bilan tasdiqlanadi.",
+    "source": "https://www.peachpark.kr/"
+  },
+  "Gangneung (강릉)": {
+    "photo": "gangneung",
+    "text": "Gyeongpo hududida dengiz sohili, ko‘l va Gyeongpodae tarixiy ayvoni joylashgan.",
+    "source": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=91009"
+  },
+  "Gangneung City Hall (강릉시청)": {
+    "photo": "gangneung",
+    "text": "Shahar ma’muriy majmuasi manzili: 33 Gangneung-daero, Hongje-dong (강원특별자치도 강릉시 강릉대로 33).",
+    "source": "https://www.gncl.go.kr/en/cms/location"
+  },
+  "Sacheon (사천)": {
+    "photo": "gangneung",
+    "text": "Dasturdagi Sacheon Gangneung yaqinida ko‘rsatilgan. Golf maydonining rasmiy nomi va kirish manzili tasdiqlanishi kutilmoqda."
+  },
+  "Yangyang (양양)": {
+    "photo": "yangyang",
+    "text": "Yangyang sohilida Naksansa ibodatxonasi va Uisangdae ayvoni joylashgan. Safardagi park-golf maydonining to‘liq nomi va kirish manzili tasdiqlanishi kutilmoqda.",
+    "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=228475"
+  },
+  "Daegu (대구)": {
+    "photo": "daegu",
+    "text": "Panel ishlab chiqaruvchi korxona nomi va uchrashuv manzili tasdiqlanishi kutilmoqda."
+  },
+  "Gumi (구미)": {
+    "photo": "gumi",
+    "text": "Shahar yaqinida Geumosan tog‘ bog‘i joylashgan.",
+    "source": "https://www.gumi.go.kr/en/contents.do?mid=0505000000"
+  },
+  "Suwon (수원)": {
+    "photo": "suwon",
+    "text": "Suwonning Hwaseong qal’asi UNESCO Jahon merosi ro‘yxatiga kiritilgan. MOU uchrashuvining aniq manzili tasdiqlanishi kutilmoqda.",
+    "source": "https://whc.unesco.org/en/list/817/"
+  },
+  "Potensial investor": {
+    "text": "Uchrashuv tafsilotlari va manzil tashkilotchi tasdiqlagach qo‘shiladi."
+  },
+  "Hamkor kompaniya": {
+    "text": "Kompaniya nomi va tashrif joyi tasdiqlanishi kutilmoqda."
+  },
+  "Seoul (서울)": {
+    "photo": "seoul",
+    "text": "Gyeongbokgung saroyi Seoulning Joseon davriga oid tarixiy maskanlaridan biri.",
+    "source": "https://royal.khs.go.kr/ENG/contents/E101010000.do"
+  },
+  "Incheon International Airport": {
+    "photo": "airport",
+    "text": "Aeroportda 1- va 2-yo‘lovchi terminallari bor. Safar uchun terminalni aviachipta orqali tekshiring.",
+    "source": "https://www.airport.kr/ap_en/index.do"
+  }
+};
+
 const app = document.getElementById("app");
 
+function sourcedPhoto(key) {
+  const photo = photoCredits[key];
+  if (!photo) return "";
+  const license = photo.licenseUrl
+    ? `<a href="${photo.licenseUrl}">${photo.license}</a>` : photo.license;
+  return `<figure class="trip-photo">
+    <img src="korea-${key}.jpg" alt="${photo.caption}" loading="lazy" decoding="async">
+    <figcaption>${photo.caption} · ${photo.artist} · ${license} · <a href="${photo.page}">Asl surat</a>${photo.license === "KOGL 3" ? "" : " · veb uchun moslangan nusxa"}</figcaption>
+  </figure>`;
+}
+
+function hotelDetailsPanel(name) {
+  const hotel = hotelDetails[name];
+  if (!hotel) return "";
+  const map = "https://map.naver.com/p/search/" + encodeURIComponent(hotel.korean);
+  return `<p>${hotel.summary}</p>
+    <address class="hotel-address">${hotel.address}<br><span lang="ko">${hotel.korean}</span></address>
+    <p><a href="${map}">Naver xaritasida ochish</a> · <a href="${hotel.source}">Ma’lumot va suratlar</a></p>
+    ${sourcedPhoto(hotel.photo)}`;
+}
+
+function visitDetailsPanel(name) {
+  const detail = visitDetails[name];
+  if (!detail) return "";
+  return `<p class="visit-details">${detail.text}
+    ${detail.source ? ` <a href="${detail.source}">Manba</a>` : ""}</p>
+    ${sourcedPhoto(detail.photo)}`;
+}
+
 function gallery(images) {
+  images = images.filter(Boolean);
+  if (!images.length) return '';
   return `<div class="gallery">
     ${images.map((url,i) =>
       `<div class="photo">${
@@ -296,8 +645,31 @@ function gallery(images) {
   </div>`;
 }
 
+function hotelOverview() {
+  return `<section class="card">
+    <h2>Mehmonxonalar</h2>
+    <div class="hotel-grid">
+      ${hotelStays.map(({ day, city, dates }) => `
+        <article class="hotel-summary">
+          <h3>${days[day].hotel}</h3>
+          <p><strong>${city} · ${dates}</strong></p>
+          ${hotelDetailsPanel(days[day].hotel)}
+          <a href="#day-${day + 1}">${days[day].date} dasturi</a>
+        </article>`).join("")}
+    </div>
+  </section>`;
+}
+
 function home() {
   app.innerHTML = `
+    <section class="card">
+      <h2>Janubiy Koreya bo‘ylab safar xaritasi</h2>
+      ${mapPanel("Umumiy safar xaritasi")}
+      <nav class="map-days" aria-label="Kunlik xaritalar">
+        ${routes.map(({ color }, i) => `
+          <a href="#day-${i + 1}" style="--day-color:${color}">${days[i].date}</a>`).join("")}
+      </nav>
+    </section>
     <section class="card">
       <h2>Safar dasturi</h2>
       <p>Batafsil ma'lumot olish uchun kerakli kunni tanlang.</p>
@@ -324,7 +696,8 @@ function home() {
         </tbody>
       </table>
       </div>
-    </section>`;
+    </section>
+    ${hotelOverview()}`;
 }
 
 function showDay(i) {
@@ -339,6 +712,12 @@ function showDay(i) {
     <div class="card">
       <h2>Yo'nalish</h2>
       <div class="route">${d.route}</div>
+      ${mapPanel(d.date + " yo‘nalish xaritasi")}
+      <ol class="map-stops">
+        ${routes[i].stops.map(key =>
+          `<li>${key === null ? "Hamkor kompaniya — manzil tasdiqlanishi kutilmoqda" : locations[key][0]}</li>`
+        ).join("")}
+      </ol>
       <p>${d.activity}</p>
     </div>
 
@@ -347,8 +726,8 @@ function showDay(i) {
         <h2>${p.name}</h2>
         <h3>Umumiy ma'lumot</h3>
         <p>${p.info}</p>
-        <h3>Tarixi</h3>
-        <p>${p.history}</p>
+        ${/ma'lumot (kiritiladi|.?$)|tafsilotlari kiritiladi/i.test(p.history) ? "" : `<h3>Tarixi</h3><p>${p.history}</p>`}
+        ${visitDetailsPanel(p.name)}
         ${gallery(p.images)}
       </section>
     `).join("")}
@@ -357,10 +736,15 @@ function showDay(i) {
       <section class="card">
         <h2>Mehmonxona</h2>
         <h3>${d.hotel}</h3>
-        <p>${d.hotelInfo}</p>
+        ${hotelDetailsPanel(d.hotel)}
         ${gallery(d.hotelImages)}
       </section>
-    ` : ""}
+    ` : `
+      <section class="card">
+        <h2>Mehmonxona</h2>
+        <p>Safar dasturida bu kun uchun mehmonxona ko‘rsatilmagan.</p>
+      </section>
+    `}
 
     <div class="navigation">
       ${i > 0 ? `<button onclick="location.hash='day-${i}'">← Oldingi kun</button>` : "<span></span>"}
@@ -370,8 +754,11 @@ function showDay(i) {
 
 function render() {
   const match = location.hash.match(/^#day-([1-6])$/);
-  if(match) showDay(Number(match[1])-1);
-  else home();
+  activeMap?.remove();
+  const dayIndex = match ? Number(match[1]) - 1 : undefined;
+  if (dayIndex === undefined) home();
+  else showDay(dayIndex);
+  drawMap(dayIndex);
   window.scrollTo(0,0);
 }
 
