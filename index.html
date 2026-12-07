@@ -1,0 +1,383 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korea Business Visit 2026</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #172b45;
+}
+header {
+  background: linear-gradient(135deg,#102440,#24568a);
+  color: white;
+  padding: 45px 20px;
+  text-align: center;
+}
+header h1 { margin: 12px 0; }
+header p { color: #dbeafe; }
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 24px 16px;
+}
+.card {
+  background: white;
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 15px #0000000d;
+}
+.table-wrap { overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+th {
+  background: #183b63;
+  color: white;
+  padding: 16px;
+  text-align: left;
+}
+td {
+  padding: 20px 14px;
+  border-bottom: 1px solid #dce4ee;
+}
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: #e0edff; }
+a { color: #24568a; }
+button {
+  background: #183b63;
+  color: white;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+}
+button:hover { background: #3476b8; }
+.route {
+  background: #e6eef8;
+  border-left: 5px solid #24568a;
+  padding: 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  line-height: 1.7;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 14px;
+  margin-top: 20px;
+}
+.photo {
+  aspect-ratio: 16/10;
+  background: #edf2f7;
+  border: 2px dashed #b5c4d6;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  overflow: hidden;
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+p { line-height: 1.7; }
+.navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+footer {
+  text-align: center;
+  color: #64748b;
+  padding: 30px;
+}
+@media(max-width:600px) {
+  header h1 { font-size: 25px; }
+  .card { padding: 15px; }
+  td { padding: 14px 10px; }
+  .gallery { gap: 8px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>UZBEKISTAN — REPUBLIC OF KOREA</div>
+  <h1>KOREA BUSINESS VISIT</h1>
+  <p>8–13 December 2026</p>
+  <div>Delegatsiya uchun elektron safar qo'llanmasi</div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  Korea Business Visit 2026
+</footer>
+
+<script>
+
+// SAFAR MA'LUMOTLARI
+
+const days = [
+{
+  date: "8-dekabr",
+  weekday: "Seshanba",
+  route: "Incheon → Seoul → Uiwang → Gangneung",
+  activity: "AHA taqdimoti va Pitch Park golf mashg'uloti",
+  hotel: "Gyeongpo Beach Hotel",
+  hotelInfo: "Gangneung shahrida, Gyeongpo dengiz sohili yaqinida joylashgan mehmonxona.",
+  hotelImages: ["","","",""],
+  places: [
+    {
+      name: "Incheon (인천)",
+      info: "Janubiy Koreyaning xalqaro transport va logistika markazi.",
+      history: "1883-yilda xalqaro savdo porti ochilgan.",
+      images: ["","","",""]
+    },
+    {
+      name: "Seoul — AHA",
+      info: "AHA kompaniyasi taqdimoti.",
+      history: "Kompaniya haqida qo'shimcha ma'lumot kiritiladi.",
+      images: ["","","",""]
+    },
+    {
+      name: "Uiwang — Pitch Park",
+      info: "Screen golf mashg'uloti.",
+      history: "Manzil haqida ma'lumot kiritiladi.",
+      images: ["","","",""]
+    },
+    {
+      name: "Gangneung (강릉)",
+      info: "Koreyaning sharqiy dengiz sohilidagi tarixiy shahri.",
+      history: "2018-yilgi qishki Olimpiya o'yinlariga mezbonlik qilgan shaharlardan biri.",
+      images: ["","","",""]
+    }
+  ]
+},
+{
+  date: "9-dekabr",
+  weekday: "Chorshanba",
+  route: "Gangneung → Yangyang → Gangneung",
+  activity: "Shahar meri bilan uchrashuv, Sacheon va Yangyang Park Golf",
+  hotel: "Gyeongpo Beach Hotel",
+  hotelInfo: "Gyeongpo plyaji yaqinidagi mehmonxona.",
+  hotelImages: ["","","",""],
+  places: [
+    {
+      name: "Gangneung City Hall (강릉시청)",
+      info: "Gangneung shahri meri bilan rasmiy uchrashuv.",
+      history: "Shahar tarixi va iqtisodiyoti haqida qo'shimcha ma'lumot.",
+      images: ["","","",""]
+    },
+    {
+      name: "Sacheon (사천)",
+      info: "18 teshikli golf mashg'uloti.",
+      history: "Golf maydoni haqida ma'lumot kiritiladi.",
+      images: ["","","",""]
+    },
+    {
+      name: "Yangyang (양양)",
+      info: "Yangyang Park Golf Course tashrifi.",
+      history: "Yangyang tarixiy ibodatxonalari va dengiz turizmi bilan mashhur.",
+      images: ["","","",""]
+    }
+  ]
+},
+{
+  date: "10-dekabr",
+  weekday: "Payshanba",
+  route: "Gangneung → Daegu → Gumi",
+  activity: "Panel ishlab chiqaruvchi korxonaga tashrif",
+  hotel: "Hotel Geumosan",
+  hotelInfo: "Gumi shahridagi Geumosan tog'i yaqinida joylashgan mehmonxona.",
+  hotelImages: ["","","",""],
+  places: [
+    {
+      name: "Daegu (대구)",
+      info: "Panel ishlab chiqaruvchi korxonaga tashrif.",
+      history: "Daegu Koreyaning to'qimachilik va ishlab chiqarish markazlaridan biri.",
+      images: ["","","",""]
+    },
+    {
+      name: "Gumi (구미)",
+      info: "Elektronika va yuqori texnologiyali sanoat shahri.",
+      history: "1969-yildan milliy sanoat zonasini rivojlantirish boshlangan.",
+      images: ["","","",""]
+    }
+  ]
+},
+{
+  date: "11-dekabr",
+  weekday: "Juma",
+  route: "Gumi → Suwon → Seoul",
+  activity: "MOU uchrashuvi va Farg'onaga potensial investor bilan uchrashuv",
+  hotel: "M-Felice Hotel",
+  hotelInfo: "Seoul shahrining Magok hududidagi biznes mehmonxonasi.",
+  hotelImages: ["","","",""],
+  places: [
+    {
+      name: "Suwon (수원)",
+      info: "Gyeonggi SME Convergence Association bilan uchrashuv.",
+      history: "Suwon tarixiy Hwaseong qal'asi va texnologik sanoati bilan mashhur.",
+      images: ["","","",""]
+    },
+    {
+      name: "Potensial investor",
+      info: "Farg'onada investitsiyaviy hamkorlik bo'yicha uchrashuv.",
+      history: "Kompaniya haqida ma'lumot kiritiladi.",
+      images: ["","","",""]
+    }
+  ]
+},
+{
+  date: "12-dekabr",
+  weekday: "Shanba",
+  route: "Kompaniyaga tashrif → Seoul",
+  activity: "AHA tavsiya qilgan kompaniyaga tashrif va erkin vaqt",
+  hotel: "M-Felice Hotel",
+  hotelInfo: "Seoul, Magok hududida joylashgan mehmonxona.",
+  hotelImages: ["","","",""],
+  places: [
+    {
+      name: "Hamkor kompaniya",
+      info: "Kompaniya nomi va tashrif tafsilotlari kiritiladi.",
+      history: "Kompaniya tarixi haqida ma'lumot.",
+      images: ["","","",""]
+    },
+    {
+      name: "Seoul (서울)",
+      info: "Erkin vaqt va shahar bilan tanishish.",
+      history: "1394-yildan Joseon sulolasining poytaxti bo'lgan.",
+      images: ["","","",""]
+    }
+  ]
+},
+{
+  date: "13-dekabr",
+  weekday: "Yakshanba",
+  route: "Seoul → Incheon Airport",
+  activity: "08:00 aeroportga yetib borish va ro'yxatdan o'tish",
+  hotel: "—",
+  hotelInfo: "",
+  hotelImages: [],
+  places: [
+    {
+      name: "Incheon International Airport",
+      info: "Soat 08:00 da aeroportga yetib borish.",
+      history: "Incheon xalqaro aeroporti 2001-yilda ishga tushirilgan.",
+      images: ["","","",""]
+    }
+  ]
+}
+];
+
+const app = document.getElementById("app");
+
+function gallery(images) {
+  return `<div class="gallery">
+    ${images.map((url,i) =>
+      `<div class="photo">${
+        url ? `<img src="${url}" alt="Rasm ${i+1}">`
+        : `Rasm ${i+1}`
+      }</div>`
+    ).join("")}
+  </div>`;
+}
+
+function home() {
+  app.innerHTML = `
+    <section class="card">
+      <h2>Safar dasturi</h2>
+      <p>Batafsil ma'lumot olish uchun kerakli kunni tanlang.</p>
+      <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Kun</th>
+            <th>Yo'nalish</th>
+            <th>Tashrif joylari</th>
+            <th>Mehmonxona</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${days.map((d,i) => `
+            <tr onclick="location.hash='day-${i+1}'">
+              <td><a href="#day-${i+1}"><b>${d.date}</b></a>
+              <br>${d.weekday}</td>
+              <td>${d.route}</td>
+              <td>${d.activity}</td>
+              <td>${d.hotel}</td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+      </div>
+    </section>`;
+}
+
+function showDay(i) {
+  const d = days[i];
+  app.innerHTML = `
+    <button onclick="location.hash='home'">
+      ← Bosh sahifa
+    </button>
+
+    <h1>${d.date} — ${d.weekday}</h1>
+
+    <div class="card">
+      <h2>Yo'nalish</h2>
+      <div class="route">${d.route}</div>
+      <p>${d.activity}</p>
+    </div>
+
+    ${d.places.map(p => `
+      <section class="card">
+        <h2>${p.name}</h2>
+        <h3>Umumiy ma'lumot</h3>
+        <p>${p.info}</p>
+        <h3>Tarixi</h3>
+        <p>${p.history}</p>
+        ${gallery(p.images)}
+      </section>
+    `).join("")}
+
+    ${d.hotel !== "—" ? `
+      <section class="card">
+        <h2>Mehmonxona</h2>
+        <h3>${d.hotel}</h3>
+        <p>${d.hotelInfo}</p>
+        ${gallery(d.hotelImages)}
+      </section>
+    ` : ""}
+
+    <div class="navigation">
+      ${i > 0 ? `<button onclick="location.hash='day-${i}'">← Oldingi kun</button>` : "<span></span>"}
+      ${i < days.length-1 ? `<button onclick="location.hash='day-${i+2}'">Keyingi kun →</button>` : ""}
+    </div>`;
+}
+
+function render() {
+  const match = location.hash.match(/^#day-([1-6])$/);
+  if(match) showDay(Number(match[1])-1);
+  else home();
+  window.scrollTo(0,0);
+}
+
+window.addEventListener("hashchange",render);
+render();
+
+</script>
+</body>
+</html>
