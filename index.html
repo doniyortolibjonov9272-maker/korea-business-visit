@@ -990,7 +990,6 @@ const choose = (uz,en,ko,ru) => lang==="ru" ? ru : [uz,en,ko][locale()];
 const app = document.getElementById("app");
 const date = i => choose(days[i].date, (i+8)+" December", "12월 "+(i+8)+"일", (i+8)+" декабря");
 const dayNumber = i => choose((i+1)+"-kun","Day "+(i+1),(i+1)+"일차","День "+(i+1));
-const weekday = i => choose(days[i].weekday, ["Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"][i], ["화요일","수요일","목요일","금요일","토요일","일요일"][i], ["вторник","среда","четверг","пятница","суббота","воскресенье"][i]);
 const titleFor = key => key ? (lang==="ru" ? russianCities[key] : cityNames[key][lang==="ko"?1:0]) : choose("Hamkor kompaniya","Partner company","협력 기업","Компания-партнёр");
 const localRoute = i => lang==="uz" ? days[i].route : routes[i].stops.map(titleFor).join(" → ");
 const programme = i => choose(days[i].activity,...activities[i],russianActivities[i]);
@@ -1072,7 +1071,7 @@ function home() {
     <nav class="map-days" aria-label="${l("program")}">${routes.map(({color},i)=>`<a href="#day-${i+1}" style="--day-color:${color}">${dayNumber(i)}</a>`).join("")}</nav></section>
     <section class="card"><h2>${l("program")}</h2><div class="table-wrap"><table>
     <thead><tr>${["day","route","activity","hotel"].map(k=>`<th scope="col">${l(k)}</th>`).join("")}</tr></thead>
-    <tbody>${days.map((d,i)=>`<tr data-day="${i+1}"><td><a href="#day-${i+1}"><strong>${dayNumber(i)}</strong></a><br>${weekday(i)}</td>
+    <tbody>${days.map((d,i)=>`<tr data-day="${i+1}"><td><a href="#day-${i+1}"><strong>${dayNumber(i)}</strong></a></td>
     <td>${localRoute(i)}</td><td>${programme(i)}</td><td>${d.hotel}</td></tr>`).join("")}</tbody>
     </table></div></section>`;
 }
@@ -1084,7 +1083,7 @@ function showHotels() {
 
 function showDay(i) {
   const d=days[i];
-  app.innerHTML=`<h1>${dayNumber(i)}</h1><p>${date(i)} · ${weekday(i)}</p><section class="card"><h2>${l("activity")}</h2>
+  app.innerHTML=`<h1>${dayNumber(i)}</h1><p>${date(i)}</p><section class="card"><h2>${l("activity")}</h2>
     <div class="route">${localRoute(i)}</div><p>${programme(i)}</p>${mapPanel(l("route"))}
     <ol class="map-stops">${routes[i].stops.map(key=>`<li>${titleFor(key)}${key?"":" · "+l("unknown")}</li>`).join("")}</ol></section>
     ${d.places.map((p,j)=>visitPanel(p,i,j)).join("")}
