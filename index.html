@@ -175,17 +175,34 @@ table { min-width:0; }
   th { background:#eee; color:black; }
   tr,.hotel-summary { break-inside:avoid; }
 }
+
+.brand-logo { display:inline-grid; place-items:center; padding:10px 16px; margin-bottom:14px; background:#fff; border-radius:10px; }
+.brand-logo img { display:block; width:123px; height:auto; }
+#trip-hotels { display:inline-flex; align-items:center; min-height:42px; padding:0 15px; border-radius:8px; background:#fff; color:#183b63; font-weight:bold; text-decoration:none; }
+#trip-hotels:hover,#trip-hotels:focus-visible { background:#e0edff; }
+[data-day] { cursor:pointer; }
+[data-day]:focus-within { background:#e0edff; }
+.company-footer { background:#102440; color:#e5edf9; text-align:left; padding:28px 16px; }
+.footer-layout { max-width:1168px; margin:auto; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr); gap:24px; }
+.footer-layout h2,.footer-layout h3 { margin:0 0 8px; color:#fff; font-size:1rem; }
+.footer-layout address { font-style:normal; line-height:1.55; }
+.footer-layout p { margin:0 0 8px; }
+.footer-layout a { color:#fff; overflow-wrap:anywhere; }
+.footer-contact { display:grid; gap:4px; }
+@media(max-width:650px) { .footer-layout { grid-template-columns:1fr; gap:16px; } }
 </style>
 </head>
 <body>
 
 <header>
+  <a class="brand-logo" href="#home" aria-label="AHA Co., Ltd."><img src="data:image/png;base64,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" alt="AHA"></a>
   <div>UZBEKISTAN — REPUBLIC OF KOREA</div>
   <h1>KOREA BUSINESS VISIT</h1>
   <p>8–13 December 2026</p>
   <div id="trip-intro"></div>
   <nav class="trip-controls">
     <a id="trip-home" href="#home">Bosh sahifa</a>
+    <a id="trip-hotels" href="#hotels">Mehmonxonalar</a>
     <button id="trip-print" type="button">Dasturni chop etish</button>
     <select id="language" aria-label="Til / Language / 언어">
       <option value="uz">O‘zbekcha</option><option value="en">English</option><option value="ko">한국어</option>
@@ -201,8 +218,29 @@ table { min-width:0; }
   <figure><img alt=""><figcaption></figcaption></figure>
 </dialog>
 
-<footer>
-  Korea Business Visit 2026
+<footer class="company-footer">
+  <div class="footer-layout">
+    <section>
+      <h2>AHA Co., Ltd.</h2>
+      <p><span lang="ko">해외영업팀</span> / Overseas Sales Team</p>
+      <a href="https://i-aha.com/" target="_blank" rel="noopener">i-aha.com</a>
+    </section>
+    <section>
+      <h3 id="footer-addresses">Kompaniya manzillari</h3>
+      <address lang="en">
+        <p><strong>R&amp;D</strong><br>30, Magokjunggang 2-ro, Gangseo-gu, Seoul, Republic of Korea</p>
+        <p><strong>HQ</strong><br>67, Hwanggeum-ro, 109beon-gil, Yangcheon-eup, Gimpo-si, Gyeonggi-do, Republic of Korea</p>
+      </address>
+    </section>
+    <section>
+      <h3 id="footer-credit">Sayt muallifi</h3>
+      <p><strong>DONIYORBEK TOLIBJONOV</strong><br><span lang="ko">다니엘</span></p>
+      <div class="footer-contact">
+        <a href="tel:+82260964142"><span id="footer-phone">Ish telefoni</span> +82-2-6096-4142</a>
+        <a href="tel:+821056289199"><span id="footer-mobile">Mobil</span> +82-10-5628-9199</a>
+      </div>
+    </section>
+  </div>
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
@@ -997,10 +1035,13 @@ function home() {
     <nav class="map-days" aria-label="${l("program")}">${routes.map(({color},i)=>`<a href="#day-${i+1}" style="--day-color:${color}">${date(i)}</a>`).join("")}</nav></section>
     <section class="card"><h2>${l("program")}</h2><div class="table-wrap"><table>
     <thead><tr>${["day","route","activity","hotel"].map(k=>`<th scope="col">${l(k)}</th>`).join("")}</tr></thead>
-    <tbody>${days.map((d,i)=>`<tr><td><a href="#day-${i+1}"><strong>${date(i)}</strong></a><br>${weekday(i)}</td>
+    <tbody>${days.map((d,i)=>`<tr data-day="${i+1}"><td><a href="#day-${i+1}"><strong>${date(i)}</strong></a><br>${weekday(i)}</td>
     <td>${localRoute(i)}</td><td>${programme(i)}</td><td>${d.hotel}</td></tr>`).join("")}</tbody>
-    </table></div></section>
-    <section class="card"><h2>${l("hotels")}</h2><div class="hotel-grid">${hotelStays.map(({day})=>`<article class="hotel-summary">
+    </table></div></section>`;
+}
+
+function showHotels() {
+  app.innerHTML=`<section class="card"><h1>${l("hotels")}</h1><div class="hotel-grid">${hotelStays.map(({day})=>`<article class="hotel-summary">
     <h3>${days[day].hotel}</h3>${hotelPanel(days[day].hotel)}<a href="#day-${day+1}">${date(day)}</a></article>`).join("")}</div></section>`;
 }
 
@@ -1019,14 +1060,27 @@ function render(resetScroll=true) {
   const day=location.hash.match(/^#day-([1-6])$/);
   const index=day ? Number(day[1])-1 : undefined;
   activeMap?.remove();
+  activeMap=undefined;
+  const hotelsPage=location.hash==="#hotels";
   document.documentElement.lang=lang;
   document.getElementById("trip-intro").textContent=l("intro");
   document.getElementById("trip-home").textContent=l("home");
+  const hotelsLink=document.getElementById("trip-hotels");
+  hotelsLink.textContent=l("hotels");
+  if(hotelsPage) hotelsLink.setAttribute("aria-current","page");
+  else hotelsLink.removeAttribute("aria-current");
+  document.getElementById("footer-addresses").textContent=choose("Kompaniya manzillari","Company addresses","회사 주소");
+  document.getElementById("footer-credit").textContent=choose("Sayt muallifi","Website created by","사이트 제작");
+  document.getElementById("footer-phone").textContent=choose("Ish telefoni","Office","사무실");
+  document.getElementById("footer-mobile").textContent=choose("Mobil","Mobile","휴대전화");
   document.getElementById("trip-print").textContent=l("print");
   document.getElementById("photo-close").textContent=l("close");
   document.getElementById("language").value=lang;
-  if(index===undefined) home(); else showDay(index);
-  drawMap(index);
+  if(hotelsPage) showHotels();
+  else {
+    if(index===undefined) home(); else showDay(index);
+    drawMap(index);
+  }
   if(resetScroll) window.scrollTo(0,0);
 }
 
@@ -1044,6 +1098,11 @@ document.getElementById("trip-print").addEventListener("click",()=>{
 });
 const dialog=document.getElementById("photo-viewer");
 app.addEventListener("click",async event=>{
+  const row=event.target.closest("tr[data-day]");
+  if(row && !event.target.closest("a")) {
+    location.hash="day-"+row.dataset.day;
+    return;
+  }
   const photo=event.target.closest("button[data-photo]");
   const copy=event.target.closest("button[data-copy]");
   if(photo) {
