@@ -215,7 +215,7 @@ table { min-width:0; }
   <nav class="trip-controls">
     <a id="trip-home" href="#home" aria-label="Bosh sahifa" title="Bosh sahifa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-6h6v6"/></svg></a>
     <a id="trip-hotels" href="#hotels" aria-label="Mehmonxonalar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v3M21 18v3M3 18h18v-5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2zm2-7V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v5M8 11V9h3v2m2 0V9h3v2"/></svg></a>
-    <a id="trip-print" href="Koreya-safari-oflayn-varaqa.pdf?v=20261211" download aria-label="O‘zbekcha safar varaqasini yuklab olish (PDF)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4a1 1 0 0 1-1-1v-5a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v5a1 1 0 0 1-1 1h-3M7 14h10v7H7zM6 11h1"/></svg></a>
+    <a id="trip-print" href="Koreya-safari-oflayn-varaqa.pdf?v=20261211-cafe" download aria-label="O‘zbekcha safar varaqasini yuklab olish (PDF)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4a1 1 0 0 1-1-1v-5a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v5a1 1 0 0 1-1 1h-3M7 14h10v7H7zM6 11h1"/></svg></a>
     <select id="language" aria-label="Til / Language / 언어">
       <option value="uz">O‘zbekcha</option><option value="en">English</option><option value="ko">한국어</option><option value="ru">Русский</option>
     </select>
@@ -269,7 +269,7 @@ const days = [
       ["08:30", "Incheon xalqaro aeroportiga yetib kelish", "Arrive at Incheon International Airport", "인천공항 도착", "Прибытие в международный аэропорт Инчхон", "인천국제공항"],
       ["09:30–10:00", "Kirish rasmiylashtiruvi", "Complete immigration formalities", "입국 수속", "Прохождение иммиграционного контроля"],
       ["10:00–12:00", "Suwonning Gwanggyo hududiga yo‘l olish", "Travel to Gwanggyo, Suwon", "수원 광교로 이동", "Переезд в Квангё, Сувон", "수원 광교"],
-      ["12:00–14:00", "Gabojeong restoranida galbi bilan tushlik, qahvaxona va Haenggung-dong bo‘ylab sayr rejalashtirilgan", "Planned lunch at Gabojeong (galbi), café stop and sightseeing in Haenggung-dong", "수원 가보정(갈비) 중식, 카페, 행궁동 관광 등 일정 예정", "Запланированы обед с кальби в Gabojeong, кафе и прогулка по Хэнгун-дону", "수원 가보정"],
+      ["12:00–14:00", "Gabojeong restoranida galbi bilan tushlik, First Coffee Lab Haenggung kafesiga tashrif va Haenggung-dong bo‘ylab sayr rejalashtirilgan. Kafe gavjum bo‘lsa, yaqin atrofdagi boshqa kafega borish mumkin.", "Planned lunch at Gabojeong (galbi), a stop at First Coffee Lab Haenggung, and sightseeing in Haenggung-dong. If the café is crowded, another nearby café is an option.", "수원 가보정(갈비) 중식, 퍼스트커피랩행궁 방문 및 행궁동 관광 예정. 카페가 혼잡하면 인근 카페로 이동 가능.", "Запланированы обед с кальби в Gabojeong, посещение First Coffee Lab Haenggung и прогулка по Хэнгун-дону. Если кафе переполнено, можно выбрать другое поблизости.", "수원 가보정", { name: "First Coffee Lab Haenggung", korean: "퍼스트커피랩행궁", url: "https://naver.me/5l2CAbM3" }],
       ["14:00–15:30", "Gyeonggi kichik va o‘rta korxonalar hamkorlik uyushmasiga tashrif. Ishtirokchilar: sobiq rais Kang Gu-man, amaldagi rais Noh Sang-won, bo‘lajak rais Myeong Chang-yong, bosh kotib Lee Jong-gyu va bosh kotib o‘rinbosari Cho Hyo-eun", "Visit the Gyeonggi SME Convergence Federation. Attendees: former chair Kang Gu-man, current chair Noh Sang-won, incoming chair Myeong Chang-yong, secretary-general Lee Jong-gyu and deputy secretary-general Cho Hyo-eun", "중소기업융합 경기연합회 방문. 참석: 강구만 전 회장, 노상원 현 회장, 명창용 차기 회장, 이종규 사무총장, 조효은 부총장", "Визит в ассоциацию сотрудничества малого и среднего бизнеса Кёнгидо. Участники: бывший председатель Кан Гу Ман, действующий председатель Но Сан Вон, будущий председатель Мён Чхан Ён, генеральный секретарь Ли Джон Гю и заместитель генерального секретаря Чо Хё Ын"],
       ["16:00–17:00", "Uiwangdagi PeachPark simulyator markazi bilan tanishish va golf mashg‘uloti. 53 Seonggogae-ro, Ace Cheonggye Tower, A bino, 601-xona", "Tour the PeachPark screen golf facility and take a golf lesson in Uiwang. Room 601, Building A, Ace Cheonggye Tower, 53 Seonggogae-ro", "피치파크 스크린골프장 시찰 및 골프교육. 의왕시 성고개로 53 에이스청계타워 A동 601호", "Осмотр гольф-симуляторов PeachPark и занятие по гольфу в Ыйване. 53 Seonggogae-ro, Ace Cheonggye Tower, корпус A, офис 601", "의왕시 성고개로 53 에이스청계타워 A동 601호"],
       ["17:00–21:00", "KOSME’ning Shimoliy Gyeonggi bo‘limi yil yakuni tadbiri va o‘nga yaqin korxona bilan biznes uchrashuvlari, Ginza Ilsan", "KOSME Northern Gyeonggi global year-end gathering and meetings with about ten companies at Ginza Ilsan", "중진공 경기북부 글로벌 송년회 참석(긴자 일산점) 및 10여 개 기업과 비즈니스 미팅", "Международная встреча по итогам года отделения KOSME в северном Кёнгидо и переговоры примерно с десятью компаниями в Ginza Ilsan", "긴자 일산점"],
@@ -853,8 +853,8 @@ function scheduleTable(day, includeMaps = true) {
   const timeLabel = choose("Vaqt (KST)", "Time (KST)", "시간 (KST)", "Время (KST)");
   return `<div class="table-wrap"><table class="schedule-table"><thead><tr>
     <th scope="col">${timeLabel}</th><th scope="col">${l("activity")}</th></tr></thead>
-    <tbody>${day.schedule.map(([time,uz,en,ko,ru,query])=>`<tr><th scope="row">${escape(time)}</th>
-    <td>${escape(choose(uz,en,ko,ru))}${includeMaps && query ? mapLinks(query) : ""}</td></tr>`).join("")}</tbody>
+    <tbody>${day.schedule.map(([time,uz,en,ko,ru,query,place])=>`<tr><th scope="row">${escape(time)}</th>
+    <td>${escape(choose(uz,en,ko,ru))}${includeMaps && query ? mapLinks(query) : ""}${includeMaps && place ? `<span class="map-links">${external(place.url, (lang === "ko" ? place.korean : place.name) + " · Naver Map")}</span>` : ""}</td></tr>`).join("")}</tbody>
     </table></div>${day.note ? `<p>${escape(choose(...day.note))}</p>` : ""}`;
 }
 
