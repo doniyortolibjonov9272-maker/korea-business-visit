@@ -162,6 +162,9 @@ table { min-width:0; }
   .hotel-grid { grid-template-columns:1fr; }
   .gallery { gap:10px; }
 }
+.schedule-table th:first-child { width:8rem; white-space:nowrap; }
+.schedule-table tbody th { background:transparent; color:inherit; text-align:left; }
+.schedule-table .map-links { display:block; margin-top:6px; }
 #print-programme { display:none; }
 @media print {
   #print-programme { display:block; }
@@ -174,6 +177,11 @@ table { min-width:0; }
   table { min-width:0; font-size:10pt; }
   th { background:#eee; color:black; }
   tr,.hotel-summary { break-inside:avoid; }
+  .print-day h2 { break-after:avoid; margin:12px 0 4px; font-size:14pt; }
+  .print-day p { margin:4px 0 7px; }
+  .print-day .table-wrap { overflow:visible; }
+  .print-day th,.print-day td { padding:4px 7px; }
+  @page { size:A4; margin:13mm; }
 }
 
 .brand-logo { display:inline-block; margin-bottom:14px; }
@@ -207,7 +215,7 @@ table { min-width:0; }
   <nav class="trip-controls">
     <a id="trip-home" href="#home" aria-label="Bosh sahifa" title="Bosh sahifa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-6h6v6"/></svg></a>
     <a id="trip-hotels" href="#hotels" aria-label="Mehmonxonalar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v3M21 18v3M3 18h18v-5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2zm2-7V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v5M8 11V9h3v2m2 0V9h3v2"/></svg></a>
-    <a id="trip-print" href="Koreya-safari-oflayn-varaqa.pdf" download aria-label="O‘zbekcha safar varaqasini yuklab olish (PDF)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4a1 1 0 0 1-1-1v-5a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v5a1 1 0 0 1-1 1h-3M7 14h10v7H7zM6 11h1"/></svg></a>
+    <a id="trip-print" href="Koreya-safari-oflayn-varaqa.pdf?v=20261211" download aria-label="O‘zbekcha safar varaqasini yuklab olish (PDF)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4a1 1 0 0 1-1-1v-5a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v5a1 1 0 0 1-1 1h-3M7 14h10v7H7zM6 11h1"/></svg></a>
     <select id="language" aria-label="Til / Language / 언어">
       <option value="uz">O‘zbekcha</option><option value="en">English</option><option value="ko">한국어</option><option value="ru">Русский</option>
     </select>
@@ -254,161 +262,62 @@ table { min-width:0; }
 // SAFAR MA'LUMOTLARI
 
 const days = [
-{
-  date: "8-dekabr",
-  weekday: "Seshanba",
-  route: "Incheon → Seoul → Uiwang → Gangneung",
-  activity: "AHA taqdimoti va Pitch Park golf mashg'uloti",
-  hotel: "Gyeongpo Beach Hotel",
-  hotelInfo: "Gangneung shahrida, Gyeongpo dengiz sohili yaqinida joylashgan mehmonxona.",
-  hotelImages: ["","","",""],
-  places: [
-    {
-      name: "Incheon (인천)",
-      info: "Janubiy Koreyaning xalqaro transport va logistika markazi.",
-      history: "1883-yilda xalqaro savdo porti ochilgan.",
-      images: ["","","",""]
-    },
-    {
-      name: "Seoul — AHA",
-      info: "AHA kompaniyasi taqdimoti.",
-      history: "Kompaniya haqida qo'shimcha ma'lumot kiritiladi.",
-      images: ["","","",""]
-    },
-    {
-      name: "Uiwang — Pitch Park",
-      info: "Screen golf mashg'uloti.",
-      history: "Manzil haqida ma'lumot kiritiladi.",
-      images: ["","","",""]
-    },
-    {
-      name: "Gangneung (강릉)",
-      info: "Koreyaning sharqiy dengiz sohilidagi tarixiy shahri.",
-      history: "2018-yilgi qishki Olimpiya o'yinlariga mezbonlik qilgan shaharlardan biri.",
-      images: ["","","",""]
-    }
-  ]
-},
-{
-  date: "9-dekabr",
-  weekday: "Chorshanba",
-  route: "Gangneung → Yangyang → Gangneung",
-  activity: "Shahar meri bilan uchrashuv, Sacheon va Yangyang Park Golf",
-  hotel: "Gyeongpo Beach Hotel",
-  hotelInfo: "Gyeongpo plyaji yaqinidagi mehmonxona.",
-  hotelImages: ["","","",""],
-  places: [
-    {
-      name: "Gangneung City Hall (강릉시청)",
-      info: "Gangneung shahri meri bilan rasmiy uchrashuv.",
-      history: "Shahar tarixi va iqtisodiyoti haqida qo'shimcha ma'lumot.",
-      images: ["","","",""]
-    },
-    {
-      name: "Sacheon (사천)",
-      info: "18 teshikli golf mashg'uloti.",
-      history: "Golf maydoni haqida ma'lumot kiritiladi.",
-      images: ["","","",""]
-    },
-    {
-      name: "Yangyang (양양)",
-      info: "Yangyang Park Golf Course tashrifi.",
-      history: "Yangyang tarixiy ibodatxonalari va dengiz turizmi bilan mashhur.",
-      images: ["","","",""]
-    }
-  ]
-},
-{
-  date: "10-dekabr",
-  weekday: "Payshanba",
-  route: "Gangneung → Daegu → Gumi",
-  activity: "Panel ishlab chiqaruvchi korxonaga tashrif",
-  hotel: "Hotel Geumosan",
-  hotelInfo: "Gumi shahridagi Geumosan tog'i yaqinida joylashgan mehmonxona.",
-  hotelImages: ["","","",""],
-  places: [
-    {
-      name: "Daegu (대구)",
-      info: "Panel ishlab chiqaruvchi korxonaga tashrif.",
-      history: "Daegu Koreyaning to'qimachilik va ishlab chiqarish markazlaridan biri.",
-      images: ["","","",""]
-    },
-    {
-      name: "Gumi (구미)",
-      info: "Elektronika va yuqori texnologiyali sanoat shahri.",
-      history: "1969-yildan milliy sanoat zonasini rivojlantirish boshlangan.",
-      images: ["","","",""]
-    }
-  ]
-},
-{
-  date: "11-dekabr",
-  weekday: "Juma",
-  route: "Gumi → Suwon → Seoul",
-  activity: "MOU uchrashuvi va Farg'onaga potensial investor bilan uchrashuv",
-  hotel: "M-Felice Hotel",
-  hotelInfo: "Seoul shahrining Magok hududidagi biznes mehmonxonasi.",
-  hotelImages: ["","","",""],
-  places: [
-    {
-      name: "Suwon (수원)",
-      info: "Gyeonggi SME Convergence Association bilan uchrashuv.",
-      history: "Suwon tarixiy Hwaseong qal'asi va texnologik sanoati bilan mashhur.",
-      images: ["","","",""]
-    },
-    {
-      name: "Potensial investor",
-      info: "Farg'onada investitsiyaviy hamkorlik bo'yicha uchrashuv.",
-      history: "Kompaniya haqida ma'lumot kiritiladi.",
-      images: ["","","",""]
-    }
-  ]
-},
-{
-  date: "12-dekabr",
-  weekday: "Shanba",
-  route: "Kompaniyaga tashrif → Seoul",
-  activity: "AHA tavsiya qilgan kompaniyaga tashrif va erkin vaqt",
-  hotel: "M-Felice Hotel",
-  hotelInfo: "Seoul, Magok hududida joylashgan mehmonxona.",
-  hotelImages: ["","","",""],
-  places: [
-    {
-      name: "Hamkor kompaniya",
-      info: "Kompaniya nomi va tashrif tafsilotlari kiritiladi.",
-      history: "Kompaniya tarixi haqida ma'lumot.",
-      images: ["","","",""]
-    },
-    {
-      name: "Seoul (서울)",
-      info: "Erkin vaqt va shahar bilan tanishish.",
-      history: "1394-yildan Joseon sulolasining poytaxti bo'lgan.",
-      images: ["","","",""]
-    }
-  ]
-},
-{
-  date: "13-dekabr",
-  weekday: "Yakshanba",
-  route: "Seoul → Incheon Airport",
-  activity: "08:00 aeroportga yetib borish va ro'yxatdan o'tish",
-  hotel: "—",
-  hotelInfo: "",
-  hotelImages: [],
-  places: [
-    {
-      name: "Incheon International Airport",
-      info: "Soat 08:00 da aeroportga yetib borish.",
-      history: "Incheon xalqaro aeroporti 2001-yilda ishga tushirilgan.",
-      images: ["","","",""]
-    }
-  ]
-}
+  {
+    date: 11, color: "#1859ac", stops: ["airport", "suwon", "uiwang", "ilsan", "seoul"], hotel: "M-Felice Hotel",
+    activity: ["Koreyaga yetib kelish, Gyeonggi uyushmasiga tashrif va biznes uchrashuvlari", "Arrival, Gyeonggi federation visit and business meetings", "입국, 중소기업융합 경기연합회 방문 및 비즈니스 미팅", "Прибытие, визит в ассоциацию Кёнгидо и деловые встречи"],
+    schedule: [
+      ["08:30", "Incheon xalqaro aeroportiga yetib kelish", "Arrive at Incheon International Airport", "인천공항 도착", "Прибытие в международный аэропорт Инчхон", "인천국제공항"],
+      ["09:30–10:00", "Kirish rasmiylashtiruvi", "Complete immigration formalities", "입국 수속", "Прохождение иммиграционного контроля"],
+      ["10:00–12:00", "Suwonning Gwanggyo hududiga yo‘l olish", "Travel to Gwanggyo, Suwon", "수원 광교로 이동", "Переезд в Квангё, Сувон", "수원 광교"],
+      ["12:00–14:00", "Gabojeong restoranida galbi bilan tushlik, qahvaxona va Haenggung-dong bo‘ylab sayr rejalashtirilgan", "Planned lunch at Gabojeong (galbi), café stop and sightseeing in Haenggung-dong", "수원 가보정(갈비) 중식, 카페, 행궁동 관광 등 일정 예정", "Запланированы обед с кальби в Gabojeong, кафе и прогулка по Хэнгун-дону", "수원 가보정"],
+      ["14:00–15:30", "Gyeonggi kichik va o‘rta korxonalar hamkorlik uyushmasiga tashrif. Ishtirokchilar: sobiq rais Kang Gu-man, amaldagi rais Noh Sang-won, bo‘lajak rais Myeong Chang-yong, bosh kotib Lee Jong-gyu va bosh kotib o‘rinbosari Cho Hyo-eun", "Visit the Gyeonggi SME Convergence Federation. Attendees: former chair Kang Gu-man, current chair Noh Sang-won, incoming chair Myeong Chang-yong, secretary-general Lee Jong-gyu and deputy secretary-general Cho Hyo-eun", "중소기업융합 경기연합회 방문. 참석: 강구만 전 회장, 노상원 현 회장, 명창용 차기 회장, 이종규 사무총장, 조효은 부총장", "Визит в ассоциацию сотрудничества малого и среднего бизнеса Кёнгидо. Участники: бывший председатель Кан Гу Ман, действующий председатель Но Сан Вон, будущий председатель Мён Чхан Ён, генеральный секретарь Ли Джон Гю и заместитель генерального секретаря Чо Хё Ын"],
+      ["16:00–17:00", "Uiwangdagi PeachPark simulyator markazi bilan tanishish va golf mashg‘uloti. 53 Seonggogae-ro, Ace Cheonggye Tower, A bino, 601-xona", "Tour the PeachPark screen golf facility and take a golf lesson in Uiwang. Room 601, Building A, Ace Cheonggye Tower, 53 Seonggogae-ro", "피치파크 스크린골프장 시찰 및 골프교육. 의왕시 성고개로 53 에이스청계타워 A동 601호", "Осмотр гольф-симуляторов PeachPark и занятие по гольфу в Ыйване. 53 Seonggogae-ro, Ace Cheonggye Tower, корпус A, офис 601", "의왕시 성고개로 53 에이스청계타워 A동 601호"],
+      ["17:00–21:00", "KOSME’ning Shimoliy Gyeonggi bo‘limi yil yakuni tadbiri va o‘nga yaqin korxona bilan biznes uchrashuvlari, Ginza Ilsan", "KOSME Northern Gyeonggi global year-end gathering and meetings with about ten companies at Ginza Ilsan", "중진공 경기북부 글로벌 송년회 참석(긴자 일산점) 및 10여 개 기업과 비즈니스 미팅", "Международная встреча по итогам года отделения KOSME в северном Кёнгидо и переговоры примерно с десятью компаниями в Ginza Ilsan", "긴자 일산점"],
+      ["21:00 →", "Magokdagi M-Felice Hotel mehmonxonasiga yetib borish", "Arrive at M-Felice Hotel in Magok", "숙소 도착(호텔 엠펠리체 마곡)", "Прибытие в отель M-Felice в Магоке", "호텔 엠펠리체 마곡"]
+    ]
+  },
+  {
+    date: 12, color: "#08774e", stops: ["seoul", "yangyang", "gangneung"], hotel: "Gyeongpo Beach Hotel",
+    activity: ["Yangyang park-golf maydoniga tashrif", "Visit Yangyang Park Golf Course", "양양 파크골프장 견학", "Посещение поля для парк-гольфа в Янъяне"],
+    note: ["Skrin-golf mashg‘ulotining vaqti dasturda ko‘rsatilmagan.", "The itinerary gives no time for the screen golf practice.", "스크린골프 실습 시간은 일정표에 기재되어 있지 않습니다.", "Время тренировки на гольф-симуляторе в расписании не указано."],
+    schedule: [
+      ["09:00", "Yangyangga yo‘l olish", "Depart for Yangyang", "양양으로 이동", "Выезд в Янъян"],
+      ["12:00–13:00", "Tushlik", "Lunch", "점심 식사", "Обед"],
+      ["13:00–14:00", "Yo‘lda", "Transfer", "이동", "Переезд"],
+      ["14:00–17:30", "Yangyang park-golf maydoni bilan tanishish", "Tour Yangyang Park Golf Course", "양양 파크골프장 견학", "Осмотр поля для парк-гольфа в Янъяне", "양양 파크골프장"],
+      ["17:30–19:00", "Jeonggami Neungi Baeksuk restoranida kechki ovqat", "Dinner at Jeonggami Neungi Baeksuk", "저녁 식사(정감이능이백숙)", "Ужин в ресторане Jeonggami Neungi Baeksuk", "정감이능이백숙"],
+      ["19:00 →", "Gyeongpo Beach Hotel mehmonxonasiga joylashish", "Check in at Gyeongpo Beach Hotel", "경포비치호텔 체크인", "Заселение в Gyeongpo Beach Hotel", "경포비치호텔"]
+    ]
+  },
+  {
+    date: 13, color: "#ad4f0d", stops: ["gangneung", "donghae", "sacheon", "gangneung"], hotel: "Gyeongpo Beach Hotel",
+    activity: ["Gangneung bo‘ylab sayohat va Donghaeda park-golf", "Sightseeing in Gangneung and park golf in Donghae", "강릉 관광 및 동해 파크골프 라운딩", "Экскурсия по Канныну и парк-гольф в Тонхэ"],
+    schedule: [
+      ["09:00–12:00", "Ojukheon, Heo Gyun tug‘ilgan uy, Gyeongpo ko‘li va boshqa joylarga sayohat", "Visit Ojukheon, Heo Gyun’s birthplace, Gyeongpo Lake and other sights", "오죽헌, 허균 생가, 경포호 등 관광", "Посещение Оджукхона, дома, где родился Хо Гюн, озера Кёнпхо и других мест", "강릉 오죽헌"],
+      ["12:00–13:00", "Hwahyeonhui Sundubu restoranida tushlik", "Lunch at Hwahyeonhui Sundubu", "점심 식사(화현희순두부)", "Обед в ресторане Hwahyeonhui Sundubu", "화현희순두부"],
+      ["14:00–17:00", "Donghaedagi Mangsang maydonida park-golf o‘yini", "Play a round at Mangsang Park Golf Course in Donghae", "동해 망상 파크골프장 라운딩", "Игра в парк-гольф на поле Мансанд в Тонхэ", "동해 망상 파크골프장"],
+      ["17:30–19:00", "Sacheonjin-ridagi Samdado Hoetjip restoranida kechki ovqat", "Dinner at Samdado Hoetjip in Sacheonjin-ri", "저녁 식사(사천진리 삼다도횟집)", "Ужин в ресторане Samdado Hoetjip в Сачхонджин-ни", "사천진리 삼다도횟집"],
+      ["19:00 →", "Gyeongpo Beach Hotel mehmonxonasiga qaytish", "Return to Gyeongpo Beach Hotel", "경포비치호텔 도착", "Возвращение в Gyeongpo Beach Hotel"]
+    ]
+  },
+  {
+    date: 14, color: "#752fa2", stops: ["gangneung", "janghowon", "seoul"], hotel: "M-Felice Hotel",
+    activity: ["PharmaResearch korxonasiga tashrif, Cheongmicheon park-golf maydoni va Seoulga yo‘l olish", "PharmaResearch visit, Cheongmicheon Park Golf Course and transfer to Seoul", "파마리서치 방문, 청미천 파크골프장 견학 및 서울 이동", "Визит в PharmaResearch, посещение поля Чхонмичхон и переезд в Сеул"],
+    schedule: [
+      ["10:00–12:00", "PharmaResearch kompaniyasiga tashrif. Gangneung meri bilan uchrashuv vaqti kelishilmoqda", "Visit PharmaResearch. A meeting with the mayor of Gangneung is being coordinated", "파마리서치 회사 방문. 강릉시장 접견은 일정 조율 중", "Визит в PharmaResearch. Время встречи с мэром Каннына согласовывается", "강릉 파마리서치"],
+      ["13:00 →", "Janghowonga yo‘l olish va Cheongmicheon park-golf maydoniga tashrif", "Travel to Janghowon and visit Cheongmicheon Park Golf Course", "장호원으로 이동 및 청미천 파크골프장 방문", "Переезд в Чанховон и посещение поля для парк-гольфа Чхонмичхон", "장호원 청미천 파크골프장"],
+      ["16:00 →", "Seoulning Magok hududidagi M-Felice Hotel mehmonxonasiga yetib borish", "Arrive at M-Felice Hotel in Magok, Seoul", "서울 숙소 도착(호텔 엠펠리체 마곡)", "Прибытие в отель M-Felice в районе Магок, Сеул", "호텔 엠펠리체 마곡"]
+    ]
+  },
+  {
+    date: 15, color: "#b52848", stops: ["seoul", "airport"], hotel: "—",
+    activity: ["Incheon aeroportiga yetib borish va jo‘nash uchun ro‘yxatdan o‘tish", "Incheon Airport arrival and departure check-in", "인천공항 도착 및 출국 체크인", "Прибытие в аэропорт Инчхон и регистрация на вылет"],
+    schedule: [
+      ["08:00", "Incheon xalqaro aeroportiga yetib borish va parvozga ro‘yxatdan o‘tish", "Arrive at Incheon International Airport and check in for departure", "인천공항 도착, 출국 체크인", "Прибытие в международный аэропорт Инчхон и регистрация на вылет", "인천국제공항"]
+    ]
+  }
 ];
 
-// XARITA MA'LUMOTLARI
-// Tartib: nomi, taxminiy kenglik, taxminiy uzunlik.
-// Aniq manzil tasdiqlangach, tegishli nuqtaning koordinatalarini yangilang.
 const locations = {
   incheon: ["Incheon", 37.456, 126.705],
   seoul: ["Seoul", 37.566, 126.978],
@@ -416,26 +325,16 @@ const locations = {
   gangneung: ["Gangneung", 37.752, 128.876],
   sacheon: ["Sacheon-myeon (Gangneung)", 37.825, 128.848],
   yangyang: ["Yangyang", 38.075, 128.619],
-  daegu: ["Daegu", 35.871, 128.601],
-  gumi: ["Gumi", 36.119, 128.344],
+  ilsan: ["Ilsan, Goyang", 37.658, 126.771],
+  donghae: ["Donghae", 37.524, 129.114],
+  janghowon: ["Janghowon", 37.118, 127.632],
   suwon: ["Suwon", 37.263, 127.029],
   airport: ["Incheon International Airport hududi", 37.46, 126.44]
 };
 
-const routes = [
-  { color: "#1859ac", stops: ["incheon", "seoul", "uiwang", "gangneung"] },
-  { color: "#08774e", stops: ["gangneung", "sacheon", "yangyang", "gangneung"] },
-  { color: "#ad4f0d", stops: ["gangneung", "daegu", "gumi"] },
-  { color: "#752fa2", stops: ["gumi", "suwon", "seoul"] },
-  { color: "#00657a", stops: [null, "seoul"] },
-  { color: "#b52848", stops: ["seoul", "airport"] }
-];
-
-// Mehmonxona nomlari va tavsiflari days bo'limidan olinadi.
 const hotelStays = [
-  { day: 0, city: "Gangneung", dates: "8–10-dekabr" },
-  { day: 2, city: "Gumi", dates: "10–11-dekabr" },
-  { day: 3, city: "Seoul", dates: "11–13-dekabr" }
+  { day: 0, nights: [11, 14] },
+  { day: 1, nights: [12, 13] }
 ];
 
 let activeMap;
@@ -456,7 +355,7 @@ function drawMap(dayIndex) {
   }
 
   const overview = dayIndex === undefined;
-  const visibleRoutes = overview ? routes : [routes[dayIndex]];
+  const visibleRoutes = overview ? days : [days[dayIndex]];
   const pins = new Map();
   activeMap = L.map("trip-map", { scrollWheelZoom: false });
   const tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -492,7 +391,7 @@ function drawMap(dayIndex) {
     const [, lat, lng] = locations[key];
     const name = titleFor(key);
     const label = overview ? String(nextNumber++) : numbers.join(" / ");
-    const color = overview ? "#183b63" : routes[dayIndex].color;
+    const color = overview ? "#183b63" : days[dayIndex].color;
     const width = Math.max(30, label.length * 7 + 10);
     const popup = popupFor(key,label);
     L.marker([lat, lng], {
@@ -613,13 +512,6 @@ const hotelDetails = {
     "photo": "hotel1",
     "source": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=98592"
   },
-  "Hotel Geumosan": {
-    "address": "400, Geumosan-ro, Gumi-si, Gyeongsangbuk-do",
-    "korean": "경상북도 구미시 금오산로 400",
-    "summary": "Geumosan tog‘i yaqinidagi mehmonxona. Gumi shahri ma’lumotnomasida restoran va qahvaxona ko‘rsatilgan.",
-    "photo": "gumi",
-    "source": "https://www.gumi.go.kr/en/contents.do?mid=0505000000"
-  },
   "M-Felice Hotel": {
     "address": "15, Magokdong-ro 4-gil, Gangseo-gu, Seoul",
     "korean": "서울특별시 강서구 마곡동로4길 15",
@@ -628,72 +520,6 @@ const hotelDetails = {
     "source": "https://miraclemedi.gangseo.seoul.kr/eng/index.php?act=infoView&loc=tour01_03&mod=tour&tiCode=20"
   }
 };
-const visitDetails = {
-  "Incheon (인천)": {
-    "photo": "incheon",
-    "text": "Eski port hududi va Chinatown shaharning port davri tarixini aks ettiradi.",
-    "source": "https://english.visitkorea.or.kr/public/contents/travel/mustvisit100/25-26_100must-visit_guide1_enu.pdf"
-  },
-  "Seoul — AHA": {
-    "photo": "seoul",
-    "text": "AHA taqdimotining aniq manzili tasdiqlanishi kutilmoqda."
-  },
-  "Uiwang — Pitch Park": {
-    "photo": "uiwang",
-    "text": "Uiwangdagi PeachPark (피치파크) rasmiy aloqa manzili: 53 Seonggogae-ro, Ace Cheonggye Tower, A bino, 601-xona (경기도 의왕시 성고개로 53 에이스청계타워 A동 601호). Mashg‘ulot joyi safar tashkilotchisi bilan tasdiqlanadi.",
-    "source": "https://www.peachpark.kr/"
-  },
-  "Gangneung (강릉)": {
-    "photo": "gangneung",
-    "text": "Gyeongpo hududida dengiz sohili, ko‘l va Gyeongpodae tarixiy ayvoni joylashgan.",
-    "source": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=91009"
-  },
-  "Gangneung City Hall (강릉시청)": {
-    "photo": "gangneung",
-    "text": "Shahar ma’muriy majmuasi manzili: 33 Gangneung-daero, Hongje-dong (강원특별자치도 강릉시 강릉대로 33).",
-    "source": "https://www.gncl.go.kr/en/cms/location"
-  },
-  "Sacheon (사천)": {
-    "photo": "gangneung",
-    "text": "Dasturdagi Sacheon Gangneung yaqinida ko‘rsatilgan. Golf maydonining rasmiy nomi va kirish manzili tasdiqlanishi kutilmoqda."
-  },
-  "Yangyang (양양)": {
-    "photo": "yangyang",
-    "text": "Yangyang sohilida Naksansa ibodatxonasi va Uisangdae ayvoni joylashgan. Safardagi park-golf maydonining to‘liq nomi va kirish manzili tasdiqlanishi kutilmoqda.",
-    "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=228475"
-  },
-  "Daegu (대구)": {
-    "photo": "daegu",
-    "text": "Panel ishlab chiqaruvchi korxona nomi va uchrashuv manzili tasdiqlanishi kutilmoqda."
-  },
-  "Gumi (구미)": {
-    "photo": "gumi",
-    "text": "Shahar yaqinida Geumosan tog‘ bog‘i joylashgan.",
-    "source": "https://www.gumi.go.kr/en/contents.do?mid=0505000000"
-  },
-  "Suwon (수원)": {
-    "photo": "suwon",
-    "text": "Suwonning Hwaseong qal’asi UNESCO Jahon merosi ro‘yxatiga kiritilgan. MOU uchrashuvining aniq manzili tasdiqlanishi kutilmoqda.",
-    "source": "https://whc.unesco.org/en/list/817/"
-  },
-  "Potensial investor": {
-    "text": "Uchrashuv tafsilotlari va manzil tashkilotchi tasdiqlagach qo‘shiladi."
-  },
-  "Hamkor kompaniya": {
-    "text": "Kompaniya nomi va tashrif joyi tasdiqlanishi kutilmoqda."
-  },
-  "Seoul (서울)": {
-    "photo": "seoul",
-    "text": "Gyeongbokgung saroyi Seoulning Joseon davriga oid tarixiy maskanlaridan biri.",
-    "source": "https://royal.khs.go.kr/ENG/contents/E101010000.do"
-  },
-  "Incheon International Airport": {
-    "photo": "airport",
-    "text": "Aeroportda 1- va 2-yo‘lovchi terminallari bor. Safar uchun terminalni aviachipta orqali tekshiring.",
-    "source": "https://www.airport.kr/ap_en/index.do"
-  }
-};
-
 Object.assign(photoCredits, {
   "incheon-2": {
     "group": "incheon",
@@ -918,7 +744,7 @@ const labels = {
  ko: {home:"홈", print:"일정 인쇄", intro:"대표단을 위한 디지털 방문 안내", outline:"한국 방문 지도", program:"방문 일정", day:"날짜", route:"이동 순서", activity:"방문 프로그램", hotels:"숙소", hotel:"호텔", mapNote:"표시는 도시·지역의 대략적인 위치입니다. 선은 방문 순서를 나타냅니다.", unavailable:"지도를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.", tiles:"일부 지도 배경을 불러오지 못했습니다.", approximate:"대략적인 위치 · 도시 또는 지역 검색", copy:"한국어 주소 복사", copied:"주소를 복사했습니다.", copyError:"주소를 선택해서 복사해 주세요.", official:"공식 웹사이트", source:"출처", breakfast:"조식 및 편의시설", previous:"이전 일정", next:"다음 일정", noHotel:"이 날짜에는 숙박 일정이 없습니다.", unknown:"주최 측의 장소 확인을 기다리는 중입니다.", city:"도시의 역사와 경제", information:"방문 안내", photos:"사진", original:"원본 사진", adapted:"웹용 크기 조정", close:"닫기", gallery:"사진 확대", placePhotos:"도시 및 주변 지역 사진", dates:"숙박 기간"}
 };
 const cityNames={
- incheon:["Incheon","인천"],seoul:["Seoul","서울"],uiwang:["Uiwang","의왕"],gangneung:["Gangneung","강릉"],sacheon:["Sacheon-myeon, Gangneung","강릉 사천면"],yangyang:["Yangyang","양양"],daegu:["Daegu","대구"],gumi:["Gumi","구미"],suwon:["Suwon","수원"],airport:["Incheon International Airport","인천국제공항"]
+ incheon:["Incheon","인천"],seoul:["Seoul","서울"],uiwang:["Uiwang","의왕"],gangneung:["Gangneung","강릉"],sacheon:["Sacheon-myeon, Gangneung","강릉 사천면"],yangyang:["Yangyang","양양"],daegu:["Daegu","대구"],gumi:["Gumi","구미"],suwon:["Suwon","수원"],airport:["Incheon International Airport","인천국제공항"],ilsan:["Ilsan, Goyang","고양 일산"],donghae:["Donghae","동해"],janghowon:["Janghowon","이천 장호원"]
 };
 const cityProfiles={
  incheon:["1883-yilda ochilgan savdo porti bugungi logistika va xalqaro transport tarmoqlarining rivojiga asos bo‘lgan.","The port opened in 1883. Maritime trade and international logistics remain central to the city.","1883년 개항 이후 해상 무역과 국제 물류가 도시 경제의 중심이 되었습니다.","https://english.visitkorea.or.kr/public/contents/travel/mustvisit100/25-26_100must-visit_guide1_enu.pdf"],
@@ -931,30 +757,13 @@ const cityProfiles={
  suwon:["Joseon davrida qurilgan Hwaseong qal’asi UNESCO merosi. Suwon bugun Gyeonggi viloyatining texnologiya va biznes markazlaridan biri.","The Joseon-era Hwaseong Fortress is a UNESCO World Heritage site. Suwon is also a technology and business centre in Gyeonggi Province.","조선 시대 수원화성은 유네스코 세계유산입니다. 오늘날 수원은 경기도의 기술·비즈니스 거점입니다.","https://whc.unesco.org/en/list/817/"],
  airport:["2001-yilda ochilgan aeroport yo‘lovchi va havo yuk tashish markazi. Terminalni aviachiptadan tekshiring.","Opened in 2001, the airport is a passenger and air-cargo hub. Check your ticket for the terminal.","2001년 개항한 인천공항은 여객·항공 화물 허브입니다. 항공권에서 터미널을 확인하세요.","https://www.airport.kr/ap_en/index.do"]
 };
-const activities=[
- ["AHA presentation and PeachPark screen park golf","AHA 발표 및 피치파크 스크린 파크골프"],
- ["Meeting with the mayor, Sacheon and Yangyang park golf","시장 면담 및 사천·양양 파크골프"],
- ["Visit to a panel manufacturer","패널 제조업체 방문"],
- ["MOU meeting and meeting with a potential investor in Fergana","MOU 회의 및 페르가나 잠재 투자자 면담"],
- ["Visit to a company recommended by AHA and free time","AHA 추천 기업 방문 및 자유 일정"],
- ["Arrive at the airport by 08:00 and check in","오전 8시까지 공항 도착 및 체크인"]
-];
-const visits=[
- [["incheon","Incheon","인천","Arrival in Incheon.","인천 도착."],["seoul","Seoul · AHA","서울 · AHA","AHA Co., Ltd. develops interactive displays and education technology. The Seoul meeting venue is awaiting confirmation.","아하는 인터랙티브 디스플레이와 교육 기술을 개발합니다. 서울 발표 장소는 확인 중입니다."],["uiwang","Uiwang · PeachPark","의왕 · 피치파크","PeachPark develops screen park-golf systems. Its published office is Ace Cheonggye Tower A, room 601, 53 Seonggogae-ro. The session venue is awaiting confirmation.","피치파크는 스크린 파크골프 시스템을 개발합니다. 공개 사무실 주소는 성고개로 53 에이스청계타워 A동 601호입니다. 체험 장소는 확인 중입니다."],["gangneung","Gangneung","강릉","Arrival in Gangneung.","강릉 도착."]],
- [["gangneung","Gangneung City Hall","강릉시청","Official meeting with the mayor. The administrative complex is at 33 Gangneung-daero.","시장 공식 면담. 청사 주소는 강릉대로 33입니다.","강원특별자치도 강릉시 강릉대로 33"],["sacheon","Sacheon","사천","18-hole park golf. The course and entrance are awaiting confirmation.","18홀 파크골프 일정입니다. 구장과 출입구는 확인 중입니다."],["yangyang","Yangyang","양양","Park golf visit. The course and entrance are awaiting confirmation.","파크골프 방문 일정입니다. 구장과 출입구는 확인 중입니다."]],
- [["daegu","Daegu","대구","Visit to a panel manufacturer. The company name and address are awaiting confirmation.","패널 제조업체 방문. 업체명과 주소는 확인 중입니다."],["gumi","Gumi","구미","Arrival in Gumi, an electronics manufacturing centre.","전자 제조업 중심지인 구미 도착."]],
- [["suwon","Suwon","수원","Meeting with Gyeonggi SME Convergence Association. The meeting venue is awaiting confirmation.","경기 중소기업 융합 관련 협회와 회의. 세부 장소는 확인 중입니다."],[null,"Potential investor","잠재 투자자","Discussion on investment cooperation in Fergana. Company and venue are awaiting confirmation.","페르가나 투자 협력 논의. 기업명과 장소는 확인 중입니다."]],
- [[null,"Partner company","협력 기업","The company name and venue are awaiting confirmation.","기업명과 방문 장소는 확인 중입니다."],["seoul","Seoul","서울","Free time and city sightseeing.","자유 일정 및 시내 관광."]],
- [["airport","Incheon International Airport","인천국제공항","Arrive by 08:00 for check-in. Check your ticket for the terminal.","오전 8시까지 공항에 도착해 체크인하세요. 터미널은 항공권에서 확인하세요."]]
-];
 const lodging={
- "Gyeongpo Beach Hotel":["+82-33-643-6699","https://www.gyungpobeach.com","8–10","Korea Tourism Organization nonushta, restoran, banket zali va velosiped ijarasini ko‘rsatgan. Safar sanalaridagi nonushta xizmatini mehmonxonadan tekshiring.","Korea Tourism Organization lists breakfast, restaurants, banquet space and bike rental. Confirm breakfast service for the stay directly.","한국관광공사는 조식, 식당, 연회장, 자전거 대여를 안내합니다. 투숙일 조식 운영은 호텔에 확인하세요.","https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=98592"],
- "Hotel Geumosan":["+82-54-450-4000","https://www.hotelgeumosan.com","10–11","Pulli nonushta, restoranlar, qahvaxona, banket zali va avtoturargoh.","Paid breakfast, restaurants, a café, banquet rooms and parking.","유료 조식, 식당, 카페, 연회장 및 주차장이 있습니다.","https://japanese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=66685"],
- "M-Felice Hotel":["+82-2-2668-3600","http://www.hotelmfelice.com","11–13","Nonushta bufeti, restoran va qahvaxona ko‘rsatilgan. Bandlovga nonushta kirishini mehmonxonadan tekshiring.","Breakfast buffet, restaurant and café are listed. Ask the hotel whether breakfast is included in the reservation.","조식 뷔페, 식당과 카페가 안내되어 있습니다. 조식 포함 여부는 호텔에 확인하세요.","https://world.nol.com/en/stay/accommodations/NC-10231"]
+ "Gyeongpo Beach Hotel":["+82-33-643-6699","https://www.gyungpobeach.com","Korea Tourism Organization nonushta, restoran, banket zali va velosiped ijarasini ko‘rsatgan. Safar sanalaridagi nonushta xizmatini mehmonxonadan tekshiring.","Korea Tourism Organization lists breakfast, restaurants, banquet space and bike rental. Confirm breakfast service for the stay directly.","한국관광공사는 조식, 식당, 연회장, 자전거 대여를 안내합니다. 투숙일 조식 운영은 호텔에 확인하세요.","https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=98592"],
+ "M-Felice Hotel":["+82-2-2668-3600","http://www.hotelmfelice.com","Nonushta bufeti, restoran va qahvaxona ko‘rsatilgan. Bandlovga nonushta kirishini mehmonxonadan tekshiring.","Breakfast buffet, restaurant and café are listed. Ask the hotel whether breakfast is included in the reservation.","조식 뷔페, 식당과 카페가 안내되어 있습니다. 조식 포함 여부는 호텔에 확인하세요.","https://world.nol.com/en/stay/accommodations/NC-10231"]
 };
 
 labels.ru = {home:"Главная",print:"Распечатать программу",intro:"Электронный путеводитель для делегации",outline:"Карта поездки по Республике Корея",program:"Программа поездки",day:"День",route:"Маршрут",activity:"Программа визитов",hotels:"Гостиницы",hotel:"Гостиница",mapNote:"Метки показывают примерное расположение городов и районов. Линии обозначают порядок посещения.",unavailable:"Не удалось загрузить карту. Проверьте подключение к интернету.",tiles:"Некоторые фрагменты карты не загрузились.",approximate:"Примерная точка · поиск по городу или району",copy:"Скопировать адрес на корейском",copied:"Адрес скопирован.",copyError:"Выделите адрес, чтобы скопировать его.",official:"Официальный сайт",source:"Источник",breakfast:"Завтрак и услуги",previous:"Предыдущий день",next:"Следующий день",noHotel:"На этот день проживание не предусмотрено.",unknown:"Место визита уточняется у организатора.",city:"История и экономика города",information:"О визите",photos:"Фотографии",original:"Оригинал фото",adapted:"версия для сайта",close:"Закрыть",gallery:"Увеличить фотографию",placePhotos:"Фотографии города и окрестностей",dates:"Даты проживания"};
-const russianCities={incheon:"Инчхон",seoul:"Сеул",uiwang:"Ыйван",gangneung:"Каннын",sacheon:"Сачхон, Каннын",yangyang:"Янъян",daegu:"Тэгу",gumi:"Куми",suwon:"Сувон",airport:"Международный аэропорт Инчхон"};
+const russianCities={incheon:"Инчхон",seoul:"Сеул",uiwang:"Ыйван",gangneung:"Каннын",sacheon:"Сачхон, Каннын",yangyang:"Янъян",daegu:"Тэгу",gumi:"Куми",suwon:"Сувон",airport:"Международный аэропорт Инчхон",ilsan:"Ильсан, Коян",donghae:"Тонхэ",janghowon:"Чанховон"};
 const russianProfiles={
  incheon:"Торговый порт открылся в 1883 году. Морская торговля и международная логистика остаются важными для города.",
  seoul:"С 1394 года Сеул был столицей государства Чосон. Сегодня это центр финансов, технологий и услуг.",
@@ -966,18 +775,8 @@ const russianProfiles={
  suwon:"Крепость Хвасон эпохи Чосон включена в список Всемирного наследия ЮНЕСКО. Сувон — технологический и деловой центр провинции Кёнгидо.",
  airport:"Аэропорт открылся в 2001 году и обслуживает пассажирские и грузовые перевозки. Терминал указан в авиабилете."
 };
-const russianActivities=["Презентация AHA и скрин-парк-гольф PeachPark","Встреча с мэром, парк-гольф в Сачхоне и Янъяне","Посещение производителя панелей","Встреча по меморандуму о взаимопонимании и переговоры с потенциальным инвестором для Ферганы","Визит в компанию по рекомендации AHA и свободное время","Прибытие в аэропорт к 08:00 и регистрация"];
-const russianVisits=[
- [["Инчхон","Прибытие в Инчхон."],["Сеул · AHA","AHA Co., Ltd. разрабатывает интерактивные дисплеи и образовательные технологии. Место презентации в Сеуле уточняется."],["Ыйван · PeachPark","PeachPark разрабатывает системы для скрин-парк-гольфа. Адрес офиса: 53 Seonggogae-ro, Ace Cheonggye Tower A, офис 601. Место занятия уточняется."],["Каннын","Прибытие в Каннын."]],
- [["Мэрия Каннына","Официальная встреча с мэром. Административный комплекс находится по адресу 33 Gangneung-daero."],["Сачхон","Парк-гольф на 18 лунок. Название площадки и вход уточняются."],["Янъян","Посещение площадки для парк-гольфа. Название площадки и вход уточняются."]],
- [["Тэгу","Посещение производителя панелей. Название компании и адрес уточняются."],["Куми","Прибытие в Куми, центр электронной промышленности."]],
- [["Сувон","Встреча с ассоциацией Gyeonggi SME Convergence Association. Место встречи уточняется."],["Потенциальный инвестор","Обсуждение инвестиционного сотрудничества в Фергане. Компания и место встречи уточняются."]],
- [["Компания-партнёр","Название компании и место визита уточняются."],["Сеул","Свободное время и знакомство с городом."]],
- [["Международный аэропорт Инчхон","Прибытие к 08:00 для регистрации. Проверьте терминал по авиабилету."]]
-];
 const russianBreakfast={
  "Gyeongpo Beach Hotel":"Корейская туристическая организация указывает завтрак, рестораны, банкетный зал и прокат велосипедов. Уточните наличие завтрака на даты проживания.",
- "Hotel Geumosan":"Платный завтрак, рестораны, кафе, банкетные залы и парковка.",
  "M-Felice Hotel":"Указаны завтрак «шведский стол», ресторан и кафе. Уточните, входит ли завтрак в стоимость бронирования."
 };
 
@@ -988,11 +787,13 @@ const locale = () => ({uz:0,en:1,ko:2}[lang]);
 const l = key => labels[lang][key];
 const choose = (uz,en,ko,ru) => lang==="ru" ? ru : [uz,en,ko][locale()];
 const app = document.getElementById("app");
-const date = i => choose(days[i].date, (i+8)+" December", "12월 "+(i+8)+"일", (i+8)+" декабря");
+const december = day => choose(day+"-dekabr", day+" December", "12월 "+day+"일", day+" декабря");
+const date = i => december(days[i].date);
+const tripDates = () => choose("2026-yil "+december(days[0].date+"–"+days.at(-1).date), "11–15 December 2026", "2026년 12월 11–15일", "11–15 декабря 2026 года");
 const dayNumber = i => choose((i+1)+"-kun","Day "+(i+1),(i+1)+"일차","День "+(i+1));
 const titleFor = key => key ? (lang==="ru" ? russianCities[key] : cityNames[key][lang==="ko"?1:0]) : choose("Hamkor kompaniya","Partner company","협력 기업","Компания-партнёр");
-const localRoute = i => lang==="uz" ? days[i].route : routes[i].stops.map(titleFor).join(" → ");
-const programme = i => choose(days[i].activity,...activities[i],russianActivities[i]);
+const localRoute = i => days[i].stops.map(titleFor).join(" → ");
+const programme = i => choose(...days[i].activity);
 const escape = value => String(value ?? "").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const external = (url,text) => `<a href="${escape(url)}" target="_blank" rel="noopener">${escape(text)}</a>`;
 
@@ -1010,7 +811,7 @@ function popupFor(key,label) {
   const box=document.createElement("div");
   box.className="place-popup";
   box.innerHTML=`<strong>${escape(label)}. ${escape(titleFor(key))}</strong>
-    <p>${escape(lang==="ru"?russianProfiles[profileKey]:profile[locale()])}</p>
+    ${profile ? `<p>${escape(lang==="ru"?russianProfiles[profileKey]:profile[locale()])}</p>` : ""}
     <p>${l("approximate")}</p>${mapLinks(cityNames[key][1])}`;
   return box;
 }
@@ -1036,9 +837,11 @@ function photoGallery(key) {
 
 function hotelPanel(name) {
   const hotel=hotelDetails[name];
-  const [phone,site,range,...more]=lodging[name];
-  const stay=choose(range+"-dekabr","December "+range,"12월 "+range+"일",range+" декабря");
-  return `<p><strong>${l("dates")}</strong> ${stay}</p>
+  const [phone,site,...more]=lodging[name];
+  const nights=hotelStays.find(({day})=>days[day].hotel===name).nights;
+  const stay=nights.map(december).join(" · ");
+  const nightLabel=choose("Tunash sanalari","Nights of","숙박일(체크인 기준)","Ночёвки");
+  return `<p><strong>${nightLabel}</strong> ${stay}</p>
     <address class="hotel-address" lang="en">${hotel.address}</address><address class="hotel-address" lang="ko">${hotel.korean}</address>
     <p class="actions"><button type="button" data-copy="${escape(hotel.korean)}">${l("copy")}</button>${mapLinks(hotel.korean,true)}</p>
     <p><a href="tel:${phone.replaceAll("-","")}">${phone}</a> · ${external(site,l("official"))} · ${external(hotel.source,l("source"))}</p>
@@ -1046,55 +849,50 @@ function hotelPanel(name) {
     ${photoFigure(hotel.photo)}`;
 }
 
-function visitPanel(p,i,j) {
-  const [key,en,ko,enText,koText,address]=visits[i][j];
-  const profileKey=key==="sacheon"?"gangneung":key;
-  const profile=cityProfiles[profileKey];
-  const [ru,ruText]=russianVisits[i][j];
-  const company = p.name==="Seoul — AHA"
-    ? {text:"AHA Co., Ltd. interaktiv displeylar va ta’lim texnologiyalarini ishlab chiqadi. Seoul taqdimot joyi tasdiqlanishi kutilmoqda.",source:"https://i-aha.com/en/sitemap/"}
-    : p.name==="Uiwang — Pitch Park"
-    ? {text:"PeachPark skrin-park-golf tizimlarini ishlab chiqadi. Rasmiy ofisi: 53 Seonggogae-ro, Ace Cheonggye Tower A, 601-xona. Mashg‘ulot joyi tasdiqlanishi kutilmoqda.",source:"https://www.peachpark.kr/"}
-    : null;
-  const detail=company || visitDetails[p.name];
-  const source=detail?.source ? " · "+external(detail.source,l("source")) : "";
-  return `<section class="card"><h2>${choose(p.name,en,ko,ru)}</h2><h3>${l("information")}</h3>
-    <p>${choose(p.info,enText,koText,ruText)}</p>
-    ${lang==="uz"&&detail?`<p>${detail.text}${source}</p>`:source?`<p>${external(detail.source,l("source"))}</p>`:""}
-    ${address?`<address lang="ko">${address}</address><p class="actions"><button type="button" data-copy="${address}">${l("copy")}</button>${mapLinks(address,true)}</p>`:key?`<p>${l("approximate")}</p>${mapLinks(cityNames[key][1])}`:`<p>${l("unknown")}</p>`}
-    ${profile?`<h3>${l("city")}</h3><p>${lang==="ru"?russianProfiles[profileKey]:profile[locale()]} · ${external(profile[3],l("source"))}</p>`:""}
-    ${photoGallery(key)}</section>`;
+function scheduleTable(day, includeMaps = true) {
+  const timeLabel = choose("Vaqt (KST)", "Time (KST)", "시간 (KST)", "Время (KST)");
+  return `<div class="table-wrap"><table class="schedule-table"><thead><tr>
+    <th scope="col">${timeLabel}</th><th scope="col">${l("activity")}</th></tr></thead>
+    <tbody>${day.schedule.map(([time,uz,en,ko,ru,query])=>`<tr><th scope="row">${escape(time)}</th>
+    <td>${escape(choose(uz,en,ko,ru))}${includeMaps && query ? mapLinks(query) : ""}</td></tr>`).join("")}</tbody>
+    </table></div>${day.note ? `<p>${escape(choose(...day.note))}</p>` : ""}`;
+}
+
+function cityGallery(key) {
+  const gallery = photoGallery(key);
+  return gallery ? `<section class="card"><h2>${titleFor(key)}</h2>${gallery}</section>` : "";
 }
 
 function home() {
   app.innerHTML=`<section class="card"><h2>${l("outline")}</h2>${mapPanel(l("outline"))}
-    <nav class="map-days" aria-label="${l("program")}">${routes.map(({color},i)=>`<a href="#day-${i+1}" style="--day-color:${color}">${dayNumber(i)}</a>`).join("")}</nav></section>
-    <section class="card"><h2>${l("program")}</h2><div class="table-wrap"><table>
+    <nav class="map-days" aria-label="${l("program")}">${days.map(({color},i)=>`<a href="#day-${i+1}" style="--day-color:${color}">${dayNumber(i)}</a>`).join("")}</nav></section>
+    <section class="card"><h2>${l("program")}</h2><p>${tripDates()}</p><div class="table-wrap"><table>
     <thead><tr>${["day","route","activity","hotel"].map(k=>`<th scope="col">${l(k)}</th>`).join("")}</tr></thead>
-    <tbody>${days.map((d,i)=>`<tr data-day="${i+1}"><td><a href="#day-${i+1}"><strong>${dayNumber(i)}</strong></a></td>
+    <tbody>${days.map((d,i)=>`<tr data-day="${i+1}"><td><a href="#day-${i+1}"><strong>${dayNumber(i)}</strong></a><br>${date(i)}</td>
     <td>${localRoute(i)}</td><td>${programme(i)}</td><td>${d.hotel}</td></tr>`).join("")}</tbody>
     </table></div></section>`;
 }
 
 function showHotels() {
   app.innerHTML=`<section class="card"><h1>${l("hotels")}</h1><div class="hotel-grid">${hotelStays.map(({day})=>`<article class="hotel-summary">
-    <h3>${days[day].hotel}</h3>${hotelPanel(days[day].hotel)}<a href="#day-${day+1}">${dayNumber(day)}</a></article>`).join("")}</div></section>`;
+    <h3>${days[day].hotel}</h3>${hotelPanel(days[day].hotel)}${days.map((d,i)=>d.hotel===days[day].hotel ? `<a href="#day-${i+1}">${dayNumber(i)}</a>` : "").filter(Boolean).join(" · ")}</article>`).join("")}</div></section>`;
 }
 
 function showDay(i) {
   const d=days[i];
   app.innerHTML=`<h1>${dayNumber(i)}</h1><p>${date(i)}</p><section class="card"><h2>${l("activity")}</h2>
-    <div class="route">${localRoute(i)}</div><p>${programme(i)}</p>${mapPanel(l("route"))}
-    <ol class="map-stops">${routes[i].stops.map(key=>`<li>${titleFor(key)}${key?"":" · "+l("unknown")}</li>`).join("")}</ol></section>
-    ${d.places.map((p,j)=>visitPanel(p,i,j)).join("")}
+    <div class="route">${localRoute(i)}</div><p>${programme(i)}</p>${scheduleTable(d)}</section>
+    <section class="card"><h2>${l("route")}</h2>${mapPanel(l("route"))}
+    <ol class="map-stops">${d.stops.map(key=>`<li>${titleFor(key)}</li>`).join("")}</ol></section>
     <section class="card"><h2>${l("hotel")}</h2>${d.hotel==="—"?`<p>${l("noHotel")}</p>`:`<h3>${d.hotel}</h3>${hotelPanel(d.hotel)}`}</section>
+    ${[...new Set(d.stops)].filter(key=>key!=="sacheon" || !d.stops.includes("gangneung")).map(cityGallery).join("")}
     <nav class="navigation"><a href="#home">${l("home")}</a>${i>0?`<a href="#day-${i}">← ${l("previous")}</a>`:""}
     ${i<days.length-1?`<a href="#day-${i+2}">${l("next")} →</a>`:""}</nav>`;
 }
 
 function render(resetScroll=true) {
-  const day=location.hash.match(/^#day-([1-6])$/);
-  const index=day ? Number(day[1])-1 : undefined;
+  const day=location.hash.match(/^#day-([1-9]\d*)$/);
+  const index=day && Number(day[1])<=days.length ? Number(day[1])-1 : undefined;
   activeMap?.remove();
   activeMap=undefined;
   const hotelsPage=location.hash==="#hotels";
@@ -1131,12 +929,15 @@ document.getElementById("language").addEventListener("change", event=>{
   try { localStorage.setItem("trip-language",lang); } catch {}
   render(false);
 });
-window.addEventListener("beforeprint",()=>{
+function printProgramme() {
   const print=document.getElementById("print-programme");
-  print.innerHTML=`<h1>Korea Business Visit</h1><h2>${l("program")}</h2><table><thead>
-    <tr>${["day","route","activity","hotel"].map(k=>`<th scope="col">${l(k)}</th>`).join("")}</tr></thead>
-    <tbody>${days.map((d,i)=>`<tr><td>${dayNumber(i)} · ${date(i)}</td><td>${localRoute(i)}</td><td>${programme(i)}</td><td>${d.hotel}</td></tr>`).join("")}</tbody></table>`;
-});
+  print.innerHTML=`<h1>Korea Business Visit 2026</h1><p>${l("program")} · ${tripDates()}</p>
+    ${days.map((d,i)=>`<section class="print-day"><h2>${dayNumber(i)} · ${date(i)}</h2>
+    <p>${localRoute(i)}</p>${scheduleTable(d,false)}
+    ${d.hotel==="—" ? "" : `<p><strong>${l("hotel")}</strong> ${d.hotel} · ${hotelDetails[d.hotel].address}</p>`}
+    </section>`).join("")}`;
+}
+window.addEventListener("beforeprint", printProgramme);
 const dialog=document.getElementById("photo-viewer");
 app.addEventListener("click",async event=>{
   const row=event.target.closest("tr[data-day]");
